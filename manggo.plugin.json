@@ -1,0 +1,63 @@
+{
+  "manifestVersion": 1,
+  "id": "com.pylogmon.manggo.quick-search",
+  "name": "快捷搜索",
+  "version": "1.0.0",
+  "description": "使用选定的搜索引擎搜索划词文本。",
+  "author": "Pylogmon",
+  "homepage": "https://github.com/Pylogmon/manggo-plugin-quick-search",
+  "runtime": {
+    "kind": "bun",
+    "api": "manggo.plugin.v1",
+    "main": "main.js"
+  },
+  "services": [
+    {
+      "id": "quick-search",
+      "kind": "action",
+      "displayName": "快捷搜索",
+      "iconName": "search",
+      "precheck": "canQuickSearch",
+      "entry": "quickSearch",
+      "config": [
+        {
+          "key": "engine",
+          "label": "搜索引擎",
+          "control": "select",
+          "default": "google",
+          "options": [
+            {
+              "label": "Google",
+              "value": "google"
+            },
+            {
+              "label": "Bing",
+              "value": "bing"
+            },
+            {
+              "label": "百度",
+              "value": "baidu"
+            },
+            {
+              "label": "DuckDuckGo",
+              "value": "duckduckgo"
+            },
+            {
+              "label": "搜狗",
+              "value": "sogou"
+            },
+            {
+              "label": "360 搜索",
+              "value": "so360"
+            },
+            {
+              "label": "Brave Search",
+              "value": "brave"
+            }
+          ]
+        }
+      ],
+      "enabledByDefault": true
+    }
+  ]
+}
